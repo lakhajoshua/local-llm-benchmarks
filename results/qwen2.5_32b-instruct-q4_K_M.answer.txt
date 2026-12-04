@@ -1,0 +1,13 @@
+﻿Troubleshooting a Windows laptop that fails Microsoft Intune compliance after a feature update involves several steps. Here’s a detailed, step-by-step guide to help you identify and resolve the issue:
+
+### Step 1: Verify the Compliance Failure
+1. **Check Intune Compliance Status**: Log into the Microsoft Endpoint Manager admin center and navigate to Devices > Windows > All devices. Find the device in question and check its compliance status.
+2. **Review Compliance Policies**: Ensure you understand the compliance policies that the device is failing. This information can be found in the compliance status details.
+
+### Step 2: Investigate the Feature Update
+1. **Confirm the Update**: Verify that the feature update was successfully installed. Check the Windows Update history in Settings > Update & Security > Windows Update > View update history.
+2. **Check for Errors**: Look for any errors or warnings related to the update. This can be done by checking the Windows Update logs located in `%windir%\WindowsUpdate.log`.
+
+### Step 3: Review System Configuration
+1. **Check for Configuration Drift**: Compare the current system configuration with the compliance policies. This includes checking for changes in settings like firewall rules, antivirus status, and device encryption.
+2. **Review Group Policy Settings**: If Group

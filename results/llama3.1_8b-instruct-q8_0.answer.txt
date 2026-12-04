@@ -1,0 +1,21 @@
+﻿Here's a step-by-step guide on how to troubleshoot a Windows laptop that fails Intune compliance after a feature update:
+
+**Step 1: Verify Intune Compliance Status**
+
+* Open the Microsoft Intune console and navigate to the "Devices" section.
+* Search for the affected device and verify its compliance status.
+* Check the compliance status for each policy and setting to identify which specific policy or setting is failing.
+
+**Step 2: Check Event Logs**
+
+* Open the Event Viewer on the affected device (Windows + R, type "eventvwr" and press Enter).
+* Navigate to the "Windows Logs" section and filter the events by "Error" and "Warning" levels.
+* Look for events related to Intune, Microsoft Intune, or Microsoft Intune Management Extension.
+* Check for any errors or warnings related to the feature update or Intune compliance.
+
+**Step 3: Check Intune Management Extension**
+
+* Open the Command Prompt as an administrator (right-click on the Start button and select "Command Prompt (Admin)").
+* Run the following command to check the Intune Management Extension status: `Get-IntuneManagementExtension`
+* Verify that the Intune Management Extension is installed and running correctly.
+* Check the version of the Intune
