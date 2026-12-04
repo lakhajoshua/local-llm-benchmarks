@@ -105,8 +105,11 @@ Clear-LoadedModels
 $rows | Export-Csv (Join-Path $OutputFolder 'results.csv') -NoTypeInformation -Encoding utf8
 
 # Markdown summary (median of runs)
+# Middle dot built from its code point so this file stays pure ASCII: Windows PowerShell 5.1
+# reads BOM-less scripts as ANSI and would otherwise turn a literal middle dot into mojibake.
+$sep = " $([char]0x00B7) "
 $md = @(
-    "Ollama $version · $(if ($gpu) { $gpu } else { 'GPU unknown' }) · num_ctx $NumCtx · $NumPredict output tokens · median of $Runs runs",
+    "Ollama $version$sep$(if ($gpu) { $gpu } else { 'GPU unknown' })${sep}num_ctx $NumCtx$sep$NumPredict output tokens${sep}median of $Runs runs",
     '',
     '| Model | Size (GB) | VRAM (GB) | On GPU | Load (s) | Prompt tok/s | Generation tok/s |',
     '|---|---:|---:|---:|---:|---:|---:|'
